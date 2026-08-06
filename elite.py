@@ -802,7 +802,7 @@ def vendor_summary():
     summary = conn.execute('''SELECT c.name as vendor, m.month_year, SUM(m.vendor_gross) as total_gross, SUM(m.vendor_net) as total_net FROM monthly_vehicle_status m JOIN vehicles v ON m.vehicle_id = v.id JOIN companies c ON v.company_id = c.id GROUP BY c.id, m.month_year ORDER BY m.month_year DESC, vendor''').fetchall()
     conn.close()
     rows = ''.join(f'<tr><td>{s["vendor"]}</td><td>{s["month_year"]}</td><td>PKR {s["total_gross"]:,.0f}</td><td>PKR {s["total_net"]:,.0f}</td></tr>' for s in summary)
-    content = f'<div class="container-fluid"><h3 class="fw-bold mb-4">Vendor (Company) Monthly Summary</h3><div class="card shadow-sm"><div class="card-body"><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Vendor</th><th>Month</th><th>Gross Payable</th><th>Net Payable (after deductions)</th></tr></thead><tbody>{rows if rows else "<tr><td colspan=4 class='text-center'>No data</td></tr>"}</tbody></table></div></div></div></div>'
+    content = f'''<div class="container-fluid"><h3 class="fw-bold mb-4">Vendor (Company) Monthly Summary</h3><div class="card shadow-sm"><div class="card-body"><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Vendor</th><th>Month</th><th>Gross Payable</th><th>Net Payable (after deductions)</th></tr></thead><tbody>{rows if rows else "<tr><td colspan=4 class='text-center'>No data</td></tr>"}</tbody></table></div></div></div></div>'''
     return render_with_base("Vendor Summary", content)
 
 @app.route('/reports/investor-summary')
@@ -812,7 +812,7 @@ def investor_summary():
     summary = conn.execute('''SELECT i.name as investor, m.month_year, SUM(m.investor_gross) as total_gross, SUM(m.investor_net) as total_net FROM monthly_vehicle_status m JOIN vehicles v ON m.vehicle_id = v.id JOIN investors i ON v.investor_id = i.id GROUP BY i.id, m.month_year ORDER BY m.month_year DESC, investor''').fetchall()
     conn.close()
     rows = ''.join(f'<tr><td>{s["investor"]}</td><td>{s["month_year"]}</td><td>PKR {s["total_gross"]:,.0f}</td><td>PKR {s["total_net"]:,.0f}</td></tr>' for s in summary)
-    content = f'<div class="container-fluid"><h3 class="fw-bold mb-4">Investor Monthly Summary</h3><div class="card shadow-sm"><div class="card-body"><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Investor</th><th>Month</th><th>Gross Earnings</th><th>Net Earnings (after deductions)</th></tr></thead><tbody>{rows if rows else "<tr><td colspan=4 class='text-center'>No data</td></tr>"}</tbody></table></div></div></div></div>'
+    content = f'''<div class="container-fluid"><h3 class="fw-bold mb-4">Investor Monthly Summary</h3><div class="card shadow-sm"><div class="card-body"><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Investor</th><th>Month</th><th>Gross Earnings</th><th>Net Earnings (after deductions)</th></tr></thead><tbody>{rows if rows else "<tr><td colspan=4 class='text-center'>No data</td></tr>"}</tbody></table></div></div></div></div>'''
     return render_with_base("Investor Summary", content)
 
 @app.route('/reports/monthly-profit-summary')
@@ -822,7 +822,7 @@ def monthly_profit_summary():
     summary = conn.execute('''SELECT month_year, SUM(company_gross_profit) as gross_profit, SUM(company_net_profit) as net_profit FROM monthly_vehicle_status GROUP BY month_year ORDER BY month_year DESC''').fetchall()
     conn.close()
     rows = ''.join(f'<tr><td>{s["month_year"]}</td><td>PKR {s["gross_profit"]:,.0f}</td><td>PKR {s["net_profit"]:,.0f}</td></tr>' for s in summary)
-    content = f'<div class="container-fluid"><h3 class="fw-bold mb-4">Monthly Profit Summary</h3><div class="card shadow-sm"><div class="card-body"><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Month</th><th>Gross Profit (Vendor - Investor)</th><th>Net Profit (after deductions)</th></tr></thead><tbody>{rows if rows else "<tr><td colspan=3 class='text-center'>No data</td></tr>"}</tbody></table></div></div></div></div>'
+    content = f'''<div class="container-fluid"><h3 class="fw-bold mb-4">Monthly Profit Summary</h3><div class="card shadow-sm"><div class="card-body"><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Month</th><th>Gross Profit (Vendor - Investor)</th><th>Net Profit (after deductions)</th></tr></thead><tbody>{rows if rows else "<tr><td colspan=3 class='text-center'>No data</td></tr>"}</tbody></table></div></div></div></div>'''
     return render_with_base("Monthly Profit Summary", content)
 
 # ========== INVESTORS MANAGEMENT (full original) ==========
